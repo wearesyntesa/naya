@@ -48,10 +48,12 @@ export function Toc({ items }: Readonly<{ items: TocItem[] }>) {
   return (
     <nav
       aria-label="On this page"
-      className="sticky top-20 hidden h-fit w-56 shrink-0 text-sm xl:block"
+      className="sticky top-20 hidden h-fit w-56 shrink-0 text-[13.44px] leading-[1.4] tracking-[-0.008em] xl:block"
     >
-      <p className="mb-2 font-medium">On this page</p>
-      <ul className="space-y-1.5 border-l">
+      <p className="mb-3 text-[15px] leading-[1.3] font-medium tracking-[-0.01em] text-(--ink-secondary)">
+        On this page
+      </p>
+      <ul className="space-y-2 border-l border-(--rule)">
         {items.map((item) => {
           const active = item.id === activeId;
           return (
@@ -62,12 +64,12 @@ export function Toc({ items }: Readonly<{ items: TocItem[] }>) {
                 className={cn(
                   "-ml-px block border-l transition-colors",
                   active
-                    ? "border-foreground font-medium text-foreground"
-                    : "border-transparent text-muted-foreground hover:text-foreground",
+                    ? "border-(--ink-strong) font-medium text-(--ink-strong)"
+                    : "border-transparent text-(--ink-muted) hover:text-(--ink)",
                   item.depth === 3 ? "pl-6" : "pl-3",
                 )}
               >
-                {item.text}
+                <span className="link-underline">{item.text}</span>
               </a>
             </li>
           );

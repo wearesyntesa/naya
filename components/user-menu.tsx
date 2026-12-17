@@ -27,7 +27,7 @@ function UserAvatar({
   return (
     <Avatar.Root
       className={cn(
-        "inline-flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-full bg-neutral-900/10 text-xs font-medium text-neutral-700 select-none",
+        "inline-flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-full bg-(--surface-active) text-xs font-medium text-(--ink-secondary) select-none",
         className,
       )}
     >
@@ -69,9 +69,9 @@ export function UserMenu({ user, variant = "avatar" }: UserMenuProps) {
       <Popover.Trigger
         aria-label="Account menu"
         className={cn(
-          "flex items-center gap-2.5 rounded-md text-left outline-none transition-colors focus-visible:outline-2 focus-visible:outline-neutral-500",
+          "flex items-center gap-2.5 rounded-md text-left outline-none transition-colors focus-visible:outline-2 focus-visible:outline-(--focus-ring)",
           isRow
-            ? "h-12 w-full px-1.5 hover:bg-neutral-900/5 data-popup-open:bg-neutral-900/5"
+            ? "h-12 w-full px-1.5 hover:bg-(--surface-hover) data-popup-open:bg-(--surface-hover)"
             : "rounded-full",
         )}
       >
@@ -79,11 +79,11 @@ export function UserMenu({ user, variant = "avatar" }: UserMenuProps) {
         {isRow && (
           <>
             <span className="min-w-0 flex-1 leading-tight">
-              <span className="block truncate text-[13px] font-medium text-neutral-950">
+              <span className="block truncate text-[13.44px] font-medium text-(--ink)">
                 {label}
               </span>
               {user.email && (
-                <span className="block truncate text-xs text-muted-foreground">
+                <span className="block truncate text-xs text-(--ink-muted)">
                   {user.email}
                 </span>
               )}
@@ -102,11 +102,11 @@ export function UserMenu({ user, variant = "avatar" }: UserMenuProps) {
           sideOffset={8}
           className="z-60"
         >
-          <Popover.Popup className="w-64 origin-(--transform-origin) rounded-lg border bg-popover p-1.5 text-popover-foreground shadow-lg outline-none motion-safe:transition-[opacity,scale] motion-safe:duration-150 data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0">
+          <Popover.Popup className="panel-float w-64 origin-(--transform-origin) rounded-lg p-1.5 text-popover-foreground outline-none motion-safe:transition-[opacity,scale] motion-safe:duration-150 data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0">
             <div className="flex items-center gap-3 px-2 py-2">
               <UserAvatar user={user} className="size-10" />
               <div className="min-w-0 leading-tight">
-                <p className="truncate text-sm font-medium">{label}</p>
+                <p className="truncate text-[14.4px] font-medium leading-5 text-(--ink-strong)">{label}</p>
                 {user.username && (
                   <p className="truncate text-xs text-muted-foreground">
                     @{user.username}
@@ -123,7 +123,7 @@ export function UserMenu({ user, variant = "avatar" }: UserMenuProps) {
             <button
               type="button"
               onClick={() => signOut({ redirectTo: "/" })}
-              className="flex h-9 w-full items-center gap-2 rounded-md px-2 text-[13px] outline-none transition-colors hover:bg-neutral-900/5 focus-visible:outline-2 focus-visible:outline-neutral-500"
+              className="flex h-9 w-full items-center gap-2 rounded-md px-2 text-[13.44px] text-(--ink-secondary) outline-none transition-colors hover:bg-(--surface-hover) hover:text-(--ink) focus-visible:outline-2 focus-visible:outline-(--focus-ring)"
             >
               <LogOut aria-hidden className="size-4" />
               Sign out

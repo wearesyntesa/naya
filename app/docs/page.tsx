@@ -1,94 +1,58 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { redirect } from "next/navigation";
 import { auth } from "@/auth";
-import { canView } from "@/lib/access";
-import { reader } from "@/lib/reader";
+import {
+  firstDoc,
+  getAllDocs,
+  summarizeDocs,
+  visibleDocs,
+} from "@/lib/docs-list";
 import { buttonVariants } from "@/components/ui/button";
-import { ChapterTag } from "@/components/ui/chapter-tag";
+import { ArrowRight } from "lucide-react";
 
 export const metadata: Metadata = { title: "Docs" };
 
-const visibilityLabel = {
-  internal: "Internal",
-  external: "External",
-} as const;
-
-type DocEntry = {
-  slug: string;
-  title: string;
-  visibility: keyof typeof visibilityLabel;
-};
-
-const byTitle = (a: DocEntry, b: DocEntry) => a.title.localeCompare(b.title);
-
-const DocCell = ({ slug, title, visibility }: DocEntry) => (
-  <Link
-    href={`/docs/${slug}`}
-    className="group flex min-h-40 flex-col justify-between gap-8 bg-(--canvas) p-6 -outline-offset-2 transition-colors duration-300 ease-[cubic-bezier(.2,0,0,1)] hover:bg-(--chapter) focus-visible:outline-2 focus-visible:outline-(--blue)"
-  >
-    <div className="flex items-start justify-between gap-4">
-      <span className="text-[12px] leading-4 font-medium text-(--support)">
-        {visibilityLabel[visibility]}
-      </span>
-      <ArrowUpRight
-        aria-hidden
-        size={16}
-        strokeWidth={1.25}
-        className="text-(--support) transition-colors duration-300 group-hover:text-(--ink)"
-      />
-    </div>
-    <h2 className="text-[18px] leading-6 font-medium tracking-[-0.01em] text-(--ink)">
-      {title}
-    </h2>
-  </Link>
+const Heading = ({ children }: { children: string }) => (
+  <h1 className="text-[36px] leading-[1.18] font-[550] tracking-[-0.032em] text-(--ink-strong)">
+    {children}
+  </h1>
 );
 
-const EmptyState = () => (
-  <div className="flex flex-col items-start gap-5 border-t border-(--rule) px-6 py-16">
-    <p className="max-w-md text-[18px] leading-[1.3] font-medium tracking-[-0.01em] text-(--support)">
-      No docs yet. Open the editor to write the first one.
-    </p>
+const Support = ({ children }: { children: string }) => (
+  <p className="mt-4 max-w-xl text-[16px] leading-[1.65] tracking-[-0.008em] text-(--ink-secondary)">
+    {children}
+  </p>
+);
+
+const NoDocs = () => (
+  <div className="flex flex-col items-start max-w-fit">
+    <Heading>No docs yet</Heading>
+    <Support>
+      Publish one doc and readers land on it instead of this page.
+    </Support>
     <Link
       href="/keystatic"
       target="_blank"
       rel="noopener noreferrer"
-      className={buttonVariants()}
+      className={`mt-8 self-end ${buttonVariants({ size: "sm" })}`}
     >
-      Open editor
+      Create a doc
+      <ArrowRight className="ml-1 h-4 w-4" />
     </Link>
   </div>
 );
 
 export default async function DocsPage() {
-  const [session, all] = await Promise.all([
-    auth(),
-    reader.collections.docs.all(),
-  ]);
+  const [session, all] = await Promise.all([auth(), getAllDocs()]);
+  const target =
+    firstDoc(visibleDocs(all, session)) ?? firstDoc(summarizeDocs(all));
 
-  const docs: ReadonlyArray<DocEntry> = all
-    .filter(({ entry }) => canView(entry.visibility, session))
-    .map(({ slug, entry }) => ({
-      slug,
-      title: entry.title || slug,
-      visibility: entry.visibility,
-    }))
-    .sort(byTitle);
+  if (target) redirect(`/docs/${target.slug}`);
 
   return (
-    <div className="mx-auto w-full max-w-5xl">
-      <ChapterTag>Documentation</ChapterTag>
-      <div className="mt-16">
-        {docs.length === 0 ? (
-          <EmptyState />
-        ) : (
-          <div className="grid gap-px border-y border-(--rule) bg-(--rule) sm:grid-cols-2 lg:grid-cols-3">
-            {docs.map((doc) => (
-              <DocCell key={doc.slug} {...doc} />
-            ))}
-          </div>
-        )}
-      </div>
+    <div className="mx-auto w-full max-w-(--measure)">
+      <NoDocs />
     </div>
   );
 }

@@ -1,23 +1,12 @@
 import { auth } from "@/auth";
-import { canView } from "@/lib/access";
-import { reader } from "@/lib/reader";
+import { getAllDocs, visibleDocs } from "@/lib/docs-list";
 import { toMenuUser } from "@/lib/session-user";
-import { SidebarNav, type SidebarDoc } from "./sidebar-nav";
+import { SidebarNav } from "./sidebar-nav";
 
 export async function Sidebar() {
-  const [session, all] = await Promise.all([
-    auth(),
-    reader.collections.docs.all(),
-  ]);
+  const [session, all] = await Promise.all([auth(), getAllDocs()]);
 
-  const docs: SidebarDoc[] = all
-    .filter(({ entry }) => canView(entry.visibility, session))
-    .map(({ slug, entry }) => ({
-      slug,
-      title: entry.title || slug,
-      visibility: entry.visibility,
-    }))
-    .sort((a, b) => a.title.localeCompare(b.title));
-
-  return <SidebarNav docs={docs} user={toMenuUser(session)} />;
+  return (
+    <SidebarNav docs={visibleDocs(all, session)} user={toMenuUser(session)} />
+  );
 }

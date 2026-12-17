@@ -37,7 +37,7 @@ export function ReadingProgress() {
     >
       <div
         ref={barRef}
-        className="h-full origin-left bg-foreground"
+        className="h-full origin-left bg-(--ink-strong)"
         style={{ transform: "scaleX(0)" }}
       />
     </div>
