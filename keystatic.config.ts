@@ -29,8 +29,21 @@ export default config({
           ],
           defaultValue: "internal",
         }),
+        description: fields.text({
+          label: "Description",
+          multiline: true,
+          validation: { length: { max: 200 } },
+        }),
+        tags: fields.array(fields.text({ label: "Tag" }), {
+          label: "Tags",
+          itemLabel: (props) => props.value,
+        }),
+        publishedAt: fields.date({
+          label: "Date posted",
+          defaultValue: { kind: "today" },
+        }),
       },
-      columns: ["title", "visibility"],
+      columns: ["title", "visibility", "publishedAt"],
     }),
   },
 });
