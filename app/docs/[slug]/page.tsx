@@ -1,7 +1,7 @@
 import { cache } from "react";
 import type { Metadata } from "next";
 import { auth } from "@/auth";
-import { canView } from "@/lib/access";
+import { canView, visibilityLabel } from "@/lib/access";
 import { reader } from "@/lib/reader";
 import { renderMdx } from "@/lib/mdx";
 import { Toc } from "@/components/mdx/toc";
@@ -10,17 +10,12 @@ import { ReadingProgress } from "@/components/mdx/reading-progress";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
-import { ChapterTag } from "@/components/ui/chapter-tag";
+import { Badge } from "@/components/ui/badge";
 
 type Params = Promise<{ slug: string }>;
 
-const visibilityLabel = {
-  internal: "Internal",
-  external: "External",
-} as const;
-
 const proseStyles =
-  "prose prose-neutral min-w-0 max-w-3xl flex-1 prose-headings:font-medium prose-headings:tracking-[-0.01em] prose-headings:text-(--ink) prose-p:text-(--sec-ink) prose-li:text-(--sec-ink) prose-strong:text-(--ink) prose-a:font-medium prose-a:text-(--label) prose-a:underline-offset-4 prose-blockquote:border-(--rule) prose-blockquote:text-(--support) prose-hr:border-(--rule) prose-th:text-(--ink) prose-td:border-(--rule)";
+  "prose min-w-0 max-w-(--measure) flex-1 [--tw-prose-body:var(--ink)] [--tw-prose-bold:var(--ink-strong)] [--tw-prose-bullets:var(--ink-faint)] [--tw-prose-counters:var(--ink-muted)] [--tw-prose-hr:var(--rule)] [--tw-prose-quotes:var(--ink-secondary)] [--tw-prose-quote-borders:var(--rule-strong)] [--tw-prose-captions:var(--ink-muted)] [--tw-prose-th-borders:var(--rule-strong)] [--tw-prose-td-borders:var(--rule)] prose-strong:font-medium prose-a:font-normal prose-blockquote:font-normal prose-blockquote:not-italic prose-th:text-(--ink-strong) prose-th:font-medium";
 
 const Notice = ({
   title,
@@ -32,10 +27,10 @@ const Notice = ({
   action?: Readonly<{ href: string; label: string }>;
 }>) => (
   <div className="mx-auto flex max-w-md flex-col items-start gap-3 border-y border-(--rule) py-16">
-    <h1 className="text-[28px] leading-[1.1] font-medium tracking-[-0.01em] text-(--ink)">
+    <h1 className="text-[24px] leading-[1.18] font-[550] tracking-[-0.026em] text-(--ink-strong)">
       {title}
     </h1>
-    <p className="text-[16px] leading-[22px] font-medium tracking-[-0.01em] text-(--support)">
+    <p className="text-[16px] leading-[1.65] tracking-[-0.008em] text-(--ink-secondary)">
       {body}
     </p>
     {action && (
@@ -101,13 +96,13 @@ export default async function DocPage({
   }
 
   return (
-    <div className="flex gap-10">
+    <div className="mx-auto flex w-full max-w-258 justify-center gap-12">
       <ReadingProgress />
       <BackToTop />
-      <div className="min-w-0 max-w-3xl flex-1">
+      <div className="min-w-0 max-w-(--measure) flex-1">
         <header className="mb-10 border-b border-(--rule) pb-8">
-          <ChapterTag>{visibilityLabel[doc.visibility]}</ChapterTag>
-          <h1 className="mt-6 text-[32px] leading-[1.1] font-semibold tracking-[-0.015em] text-(--ink) sm:text-[40px]">
+          <Badge variant="secondary">{visibilityLabel[doc.visibility]}</Badge>
+          <h1 className="mt-5 text-[36px] leading-[1.18] font-[550] tracking-[-0.032em] text-(--ink-strong)">
             {doc.title}
           </h1>
         </header>

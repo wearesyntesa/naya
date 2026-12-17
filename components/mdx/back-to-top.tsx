@@ -30,7 +30,7 @@ export function BackToTop() {
         window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
       }}
       className={cn(
-        "fixed bottom-6 right-6 z-40 rounded-full shadow-md transition-all duration-200",
+        "fixed bottom-6 right-6 z-40 rounded-full shadow-(--shadow-float) transition-all duration-200",
         visible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-2 opacity-0",
       )}
     >

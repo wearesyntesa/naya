@@ -8,6 +8,7 @@ import rehypeSlug from "rehype-slug";
 import rehypeAutolinkHeadings from "rehype-autolink-headings";
 import rehypePrettyCode from "rehype-pretty-code";
 import { createMdxComponents } from "@/components/mdx/mdx-components";
+import { nayaDark, nayaLight } from "@/lib/shiki-themes";
 
 export type TocItem = { depth: 2 | 3; text: string; id: string };
 
@@ -54,7 +55,7 @@ export const renderMdx = cache(
             [
               rehypePrettyCode,
               {
-                theme: { light: "github-light", dark: "github-dark" },
+                theme: { light: nayaLight, dark: nayaDark },
                 keepBackground: false,
               },
             ],

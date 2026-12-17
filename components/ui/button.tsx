@@ -3,32 +3,32 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "group/button inline-flex shrink-0 items-center justify-center rounded-[10px] border border-transparent bg-clip-padding text-[14px] leading-5 font-medium tracking-[-0.005em] whitespace-nowrap transition-colors duration-300 ease-[cubic-bezier(.2,0,0,1)] outline-none select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--blue) active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "group/button inline-flex shrink-0 items-center justify-center rounded-md border border-transparent bg-clip-padding text-[14px] leading-5 font-medium tracking-[-0.009em] whitespace-nowrap transition-colors duration-200 ease-(--ease-out) outline-none select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--focus-ring) active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
         default:
-          "border-(--btn-edge) bg-(--btn) text-(--btn-ink) hover:bg-(--btn-hover) hover:text-white active:bg-(--btn-hover)",
+          "bg-(--ink) text-(--ink-inverted) hover:bg-[color-mix(in_srgb,var(--ink)_86%,var(--surface))] active:bg-[color-mix(in_srgb,var(--ink)_80%,var(--surface))]",
         outline:
-          "border-(--edge) bg-(--canvas) text-(--sec-ink) hover:border-(--btn-edge) active:bg-(--stage) aria-expanded:border-(--btn-edge)",
+          "border-(--rule-strong) bg-transparent text-(--ink) hover:bg-(--surface-hover) active:bg-(--surface-active) aria-expanded:bg-(--surface-hover)",
         secondary:
-          "bg-(--stage) text-(--sec-ink) hover:bg-(--rule) aria-expanded:bg-(--rule)",
+          "bg-(--surface-well) text-(--ink) hover:bg-(--surface-active) aria-expanded:bg-(--surface-active)",
         ghost:
-          "text-(--sec-ink) hover:bg-(--stage) hover:text-(--ink) aria-expanded:bg-(--stage) aria-expanded:text-(--ink)",
+          "text-(--ink-muted) hover:bg-(--surface-hover) hover:text-(--ink) aria-expanded:bg-(--surface-hover) aria-expanded:text-(--ink)",
         destructive:
           "bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:outline-destructive",
-        link: "text-(--label) underline-offset-4 hover:underline",
+        link: "text-(--ink) underline-offset-4 hover:underline",
       },
       size: {
         default:
           "h-9 gap-1.5 px-3 has-data-[icon=inline-end]:pr-2.5 has-data-[icon=inline-start]:pl-2.5",
-        xs: "h-6 gap-1 rounded-lg px-2 text-xs in-data-[slot=button-group]:rounded-lg has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3",
-        sm: "h-8 gap-1.5 px-2.5 in-data-[slot=button-group]:rounded-lg has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2 [&_svg:not([class*='size-'])]:size-3.5",
+        xs: "h-6 gap-1 rounded-sm px-2 text-xs in-data-[slot=button-group]:rounded-sm has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3",
+        sm: "h-8 gap-1.5 px-2.5 in-data-[slot=button-group]:rounded-md has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2 [&_svg:not([class*='size-'])]:size-3.5",
         lg: "h-10 gap-1.5 px-4 has-data-[icon=inline-end]:pr-3 has-data-[icon=inline-start]:pl-3",
         icon: "size-9",
         "icon-xs":
-          "size-6 rounded-lg in-data-[slot=button-group]:rounded-lg [&_svg:not([class*='size-'])]:size-3",
-        "icon-sm": "size-8 in-data-[slot=button-group]:rounded-lg",
+          "size-6 rounded-sm in-data-[slot=button-group]:rounded-sm [&_svg:not([class*='size-'])]:size-3",
+        "icon-sm": "size-8 in-data-[slot=button-group]:rounded-md",
         "icon-lg": "size-10",
       },
     },

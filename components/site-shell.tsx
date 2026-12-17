@@ -13,7 +13,7 @@ export function SiteShell({
   }
 
   return (
-    <main className="min-h-dvh relative isolate flex flex-col items-center justify-center w-full bg-(--canvas) overflow-clip text-(--ink)">
+    <main className="min-h-dvh relative isolate flex flex-col items-center justify-center w-full bg-(--surface) overflow-clip text-(--ink)">
       {!pathname.startsWith("/docs") && topbar}
       {children}
     </main>
