@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
-import { FileText, Search } from "lucide-react";
+import { Search } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import {
   CommandDialog,
@@ -13,12 +13,11 @@ import {
   CommandList,
   Command,
 } from "@/components/ui/command";
-import { visibilityLabel } from "@/lib/access";
 
 export type SearchableDoc = {
   slug: string;
   title: string;
-  visibility: keyof typeof visibilityLabel;
+  visibility: "internal" | "external";
 };
 
 const isShortcut = (event: KeyboardEvent) =>
@@ -95,7 +94,7 @@ export function DocsSearch({
                   className="h-10"
                 >
                   <span className="min-w-0 flex-1 truncate">{title}</span>
-                  <Badge variant="outline">{visibilityLabel[visibility]}</Badge>
+                  <Badge variant="outline">{visibility}</Badge>
                 </CommandItem>
               ))}
             </CommandGroup>

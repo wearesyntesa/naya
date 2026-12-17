@@ -2,6 +2,8 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { toMenuUser } from "@/lib/session-user";
+import { auth } from "@/auth";
 
 type ActionProps = {
   href: string;
@@ -20,16 +22,24 @@ const Action = ({ href, variant, external = false, children }: ActionProps) => (
   </Link>
 );
 
-const Actions = () => (
-  <div className="flex flex-wrap items-center gap-2">
-    <Action href="/docs" variant="default">
-      Read the docs
-    </Action>
-    <Action href="/keystatic" variant="outline" external>
-      Open editor
-    </Action>
-  </div>
-);
+const Actions = async () => {
+  const session = await Promise.resolve(await auth());
+
+  const isUserLoggedIn = !!toMenuUser(session);
+
+  return (
+    <div className="flex flex-wrap items-center gap-2">
+      <Action href="/docs" variant="default">
+        Read the docs
+      </Action>
+      {isUserLoggedIn && (
+        <Action href="/keystatic" variant="outline" external>
+          Write a new doc
+        </Action>
+      )}
+    </div>
+  );
+};
 
 const Container = ({ children }: { children: ReactNode }) => (
   <div className="mx-auto w-full max-w-(--measure) px-6">{children}</div>
