@@ -1,7 +1,7 @@
 import { cache } from "react";
 import type { Metadata } from "next";
 import { auth } from "@/auth";
-import { canView, visibilityLabel } from "@/lib/access";
+import { canView } from "@/lib/access";
 import { reader } from "@/lib/reader";
 import { renderMdx } from "@/lib/mdx";
 import { Toc } from "@/components/mdx/toc";
@@ -15,7 +15,7 @@ import { Badge } from "@/components/ui/badge";
 type Params = Promise<{ slug: string }>;
 
 const proseStyles =
-  "prose min-w-0 max-w-(--measure) flex-1 [--tw-prose-body:var(--ink)] [--tw-prose-bold:var(--ink-strong)] [--tw-prose-bullets:var(--ink-faint)] [--tw-prose-counters:var(--ink-muted)] [--tw-prose-hr:var(--rule)] [--tw-prose-quotes:var(--ink-secondary)] [--tw-prose-quote-borders:var(--rule-strong)] [--tw-prose-captions:var(--ink-muted)] [--tw-prose-th-borders:var(--rule-strong)] [--tw-prose-td-borders:var(--rule)] prose-strong:font-medium prose-a:font-normal prose-blockquote:font-normal prose-blockquote:not-italic prose-th:text-(--ink-strong) prose-th:font-medium";
+  "prose min-w-0 max-w-(--measure) flex-1 [--tw-prose-body:var(--ink)] [--tw-prose-bold:var(--ink-strong)] [--tw-prose-links:var(--ink-strong)] [--tw-prose-bullets:var(--ink-faint)] [--tw-prose-counters:var(--ink-muted)] [--tw-prose-hr:var(--rule)] [--tw-prose-quotes:var(--ink-secondary)] [--tw-prose-quote-borders:var(--rule-strong)] [--tw-prose-captions:var(--ink-muted)] [--tw-prose-th-borders:var(--rule-strong)] [--tw-prose-td-borders:var(--rule)] prose-strong:font-medium prose-a:font-normal prose-blockquote:font-normal prose-blockquote:not-italic prose-th:text-(--ink-strong) prose-th:font-medium";
 
 const Notice = ({
   title,
@@ -101,7 +101,7 @@ export default async function DocPage({
       <BackToTop />
       <div className="min-w-0 max-w-(--measure) flex-1">
         <header className="mb-10 border-b border-(--rule) pb-8">
-          <Badge variant="secondary">{visibilityLabel[doc.visibility]}</Badge>
+          <Badge variant="secondary">{doc.visibility}</Badge>
           <h1 className="mt-5 text-[36px] leading-[1.18] font-[550] tracking-[-0.032em] text-(--ink-strong)">
             {doc.title}
           </h1>

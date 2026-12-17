@@ -403,3 +403,82 @@ a:is(:hover, :focus-visible) > .link-underline {
     transition: none;
   }
 }
+
+.prose sup:has(> a[data-footnote-ref]) {
+  margin-left: 0.1em;
+  font-size: 0.7em;
+  line-height: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.prose a[data-footnote-ref] {
+  padding: 0 0.15em;
+  background-image: none;
+  color: var(--ink-muted);
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 160ms var(--ease-out);
+}
+
+.prose a[data-footnote-ref]:is(:hover, :focus-visible) {
+  color: var(--ink-strong);
+}
+
+.prose section[data-footnotes] {
+  margin-top: 3.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+  font-size: 14.4px;
+  line-height: 1.6;
+  letter-spacing: -0.009em;
+  color: var(--ink-secondary);
+}
+
+.prose section[data-footnotes] > h2 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.prose section[data-footnotes] ol {
+  margin: 0;
+  padding-left: 1.4em;
+}
+
+.prose section[data-footnotes] ol > li {
+  padding-left: 0.3em;
+  scroll-margin-top: 5rem;
+}
+
+.prose section[data-footnotes] ol > li::marker {
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.prose section[data-footnotes] li + li {
+  margin-top: 0.6em;
+}
+
+.prose section[data-footnotes] li > p {
+  margin: 0;
+}
+
+.prose section[data-footnotes] li:target {
+  color: var(--ink);
+}
+
+.prose a[data-footnote-backref] {
+  margin-left: 0.35em;
+  background-image: none;
+  color: var(--ink-muted);
+  text-decoration: none;
+}
+
+.prose a[data-footnote-backref]:is(:hover, :focus-visible) {
+  color: var(--ink-strong);
+}
